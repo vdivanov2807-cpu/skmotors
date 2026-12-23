@@ -2,31 +2,121 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="JshwzPwr8Ji5HSUTmRXgyStsxQ5-ysKX571Em4NT7-E" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="JshwzPwr8Ji5HSUTmRXgyStsxQ5-ysKX571Em4NT7-E" />
 <title>SKmotors — cars for sale</title>
-<meta name="claude:search" content="SKmotors car catalogue by Denis Ivanov: cars with price, year and mileage, a body type filter and seller contacts. A car dealer website.">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Golos+Text:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/premium.css">
+<meta name="description" content="SKmotors: cars for sale. Predaj áut: Mazda EZ-60, Lexus NX 300h, Volkswagen Touran. Tel. +421 952 448 924.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#121316;--ink:#f4f5f7;--muted:#a3a9b3;--line:#2b2e34;--blue:#0a3ea8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,.price,.plate{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border:2px solid #111;border-radius:6px;overflow:hidden;text-decoration:none;font-size:1.55rem;letter-spacing:.04em;white-space:nowrap}
+.plate i{background:var(--blue);color:#fff;font-style:normal;font-size:.7rem;display:flex;align-items:flex-end;justify-content:center;width:24px;padding-bottom:5px}
+.plate span{padding:6px 12px}
+.lang{display:flex;background:var(--card);border-radius:8px;padding:3px}
+.lang button{min-width:44px;min-height:40px;border-radius:6px;font-weight:600}
+[aria-pressed=true]{background:var(--ink)!important;color:#000!important}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);padding:40px 0 8px;max-width:14ch}
+.lead{color:var(--muted);max-width:46ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:28px 0 20px}
+.filters button{background:var(--card);border-radius:8px;padding:10px 20px;font-weight:600}
+#list{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.car{background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.car img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.car div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{font-size:1.9rem}
+.specs{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.specs li{background:var(--line);border-radius:6px;padding:3px 10px;font-size:.9rem;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.price{font-size:2.4rem;color:#7fa6ff}
+.more{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer{margin-top:64px;background:var(--card);color:#fff;padding:48px 0 calc(48px + env(safe-area-inset-bottom,0px))}
+footer h2{font-size:2.4rem;margin-bottom:6px}footer p{margin-bottom:20px;color:#c3cad3}
+dialog{width:min(1000px,100%);max-width:100%;max-height:100%;margin:auto;border:0;border-radius:14px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,14,20,.82)}
+.stage{position:relative;background:#0d1015}
+.stage img{width:100%;height:min(62vh,75vw);object-fit:contain;display:block}
+.stage button{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:#111;font-size:1.6rem}
+#prev{left:10px}#next{right:10px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px}
+.strip button{flex:0 0 80px;height:60px;border:3px solid transparent;border-radius:8px;overflow:hidden}
+.strip button[aria-current=true]{border-color:var(--blue)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.detail{padding:12px 24px 28px;display:grid;gap:14px}
+.detail h2{font-size:2.6rem}
+.detail ul.info{list-style:none;display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.info li{padding:9px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:flex-end;padding:8px;position:sticky;top:0;background:var(--card);z-index:1}
+#close{font-weight:600;padding:10px 16px;background:var(--line);border-radius:8px}
+.call{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:15px;font-weight:600;font-size:1.15rem}
+</style>
 </head>
 <body>
-<main>
-<div id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sk">SK</button></div>
-<h1>SKmotors</h1>
-<p data-t="lead">Choose a car and contact the seller to arrange a viewing.</p>
-<nav aria-label="Body type"></nav>
+<header class="wrap">
+<a class="plate" href="#"><i>SK</i><span>MOTORS</span></a>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sk">SK</button></div>
+</header>
+<main class="wrap">
+<h1 data-t="h"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="filters"></div>
 <div id="list"></div>
-<div id="ctl"><button id="prev">← Previous car</button><span id="count" aria-live="polite"></span><button id="next">Next car →</button></div>
-<footer id="contact">
-<h2 data-t="contact">Contact Denis</h2>
-<p><span data-t="phone">Phone</span>: <a class="btn" href="tel:+421952448924">+421 952 448 924</a></p>
-<p data-t="call">Call to arrange a viewing.</p>
-</footer>
 </main>
-<dialog id="v"><div><button data-s="out">Outside</button> <button data-s="in">Inside</button> <button id="vx">Close</button></div><img id="vi" alt="Car view" draggable="false"><div><button id="vp" aria-label="Previous photo">←</button> <span id="vc"></span> <button id="vn" aria-label="Next photo">→</button></div></dialog>
+<footer><div class="wrap">
+<h2 data-t="contact"></h2>
+<p data-t="pay"></p>
+<a class="plate" href="tel:+421952448924"><i>SK</i><span>+421 952 448 924</span></a>
+</div></footer>
+<dialog id="d" aria-labelledby="dn">
+<div class="top"><button id="close" data-t="close"></button></div>
+<div class="stage"><img id="big" alt=""><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+<div class="strip"></div>
+<div class="detail"><h2 id="dn"></h2><ul class="specs"></ul><div class="price"></div><ul class="info"></ul><a class="call" href="tel:+421952448924"></a></div>
+</dialog>
 <script src="js/cars.js"></script>
-<script src="js/app.js"></script>
+<script>
+const T={en:{h:"Cars ready to drive",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",more:"Photos and details",contact:"Call Denis",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call"},
+sk:{h:"Autá pripravené na jazdu",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",more:"Fotky a detaily",contact:"Zavolajte Denisovi",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať"}};
+const extra={"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"]}};
+const $=s=>document.querySelector(s),d=$("#d");
+let lang=/^(sk|cs)/i.test(navigator.language)?"sk":"en",type="All",car,i=0;
+try{const l=localStorage.getItem("lang");if(T[l])lang=l}catch(e){}
+const num=v=>lang==="sk"?v.replace(/,/g," "):v;
+const price=c=>lang==="sk"?num(c.price)+" €":"€"+c.price;
+const specs=c=>[c.year,num(c.km)+" km",...(extra[c.name]?extra[c.name][lang]:[])].map(x=>`<li>${x}</li>`).join("");
+function render(){
+const L=T[lang];document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+$(".filters").innerHTML=["All",...new Set(cars.map(c=>c.type))].map(t=>`<button data-f="${t}" aria-pressed="${t===type}">${t==="All"?L.all:t}</button>`).join("");
+$("#list").innerHTML=cars.map((c,n)=>type!=="All"&&c.type!==type?"":`<button class="car" data-n="${n}"><img src="${c.photos[0]}" alt="${c.name}"><div><h3>${c.name}</h3><ul class="specs">${specs(c)}</ul><span class="row"><span class="price">${price(c)}</span><span class="more">${L.more}</span></span></div></button>`).join("");
+if(car)fill();
+}
+function photo(n){const a=car.photos;i=(n+a.length)%a.length;$("#big").src=a[i];$("#big").alt=car.name+" "+(i+1);[...$(".strip").children].forEach((b,k)=>b.setAttribute("aria-current",k===i))}
+function fill(){
+$("#dn").textContent=car.name;$("dialog .specs").innerHTML=specs(car);$("dialog .price").textContent=price(car);
+$(".info").innerHTML=(lang==="sk"&&car.infoSk||car.info).map(x=>`<li>${x}</li>`).join("");
+$(".call").textContent=T[lang].call+" +421 952 448 924";
+$(".strip").innerHTML=car.photos.map((u,k)=>`<button data-p="${k}" aria-label="Photo ${k+1}"><img src="${u}" alt=""></button>`).join("");
+photo(i);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
+if(s.l){lang=s.l;try{localStorage.setItem("lang",lang)}catch(x){}render()}
+else if(s.f){type=s.f;render()}
+else if(s.n){car=cars[s.n];i=0;fill();d.showModal();d.scrollTop=0}
+else if(s.p)photo(+s.p)});
+$("#close").onclick=()=>d.close();$("#prev").onclick=()=>photo(i-1);$("#next").onclick=()=>photo(i+1);
+d.onkeydown=e=>{if(e.key==="ArrowLeft")photo(i-1);if(e.key==="ArrowRight")photo(i+1)};
+let x0=null;$(".stage").ontouchstart=e=>x0=e.touches[0].clientX;
+$(".stage").ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)photo(i+(dx<0?1:-1))};
+render();
+</script>
 </body>
 </html>
