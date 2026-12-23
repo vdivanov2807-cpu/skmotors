@@ -1,0 +1,16 @@
+:root{--bg:#0a0a0b;--card:#111113;--ink:#f3efe7;--muted:#aaa397;--line:#2c2820;--accent:#c9ab72;--on:#0a0a0b}
+body,button,.btn{font-family:"Jost",system-ui,sans-serif;font-weight:300}
+main{max-width:1200px;padding-top:72px}
+h1,h2,.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+h1{letter-spacing:.02em;text-align:center}
+h1+p{text-align:center}
+nav{justify-content:center;margin:40px 0 48px;padding:16px 0;border-block:1px solid var(--line)}
+button,.btn{border-radius:2px;background:transparent;letter-spacing:.04em}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+#list{gap:56px}
+article{border:1px solid var(--line);border-radius:2px}
+.thumbs button{border-radius:0}
+h2{font-size:2.3rem}
+.price{font-size:2.8rem;color:var(--accent);letter-spacing:.01em}
+.info a[href^=tel]{border-radius:2px;font-weight:500;letter-spacing:.04em}
+footer{border:1px solid var(--line);border-radius:2px;background:transparent;text-align:center}
