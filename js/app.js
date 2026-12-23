@@ -1,12 +1,27 @@
+const T={en:{lead:"Choose a car and contact the seller to arrange a viewing.",contact:"Contact Denis",phone:"Phone",call:"Call to arrange a viewing.",all:"All",seller:"Contact the seller",view:"View outside and inside",soon:"Photos coming soon",ask:"Price on request"},
+sk:{lead:"Vyberte si auto a kontaktujte predajcu na dohodnutie obhliadky.",contact:"Kontaktujte Denisa",phone:"Telefón",call:"Zavolajte a dohodnite si obhliadku.",all:"Všetky",seller:"Kontaktovať predajcu",view:"Zobraziť exteriér a interiér",soon:"Fotky čoskoro",ask:"Cena na vyžiadanie"}};
+let lang=/^(sk|cs)/i.test(navigator.language)?"sk":"en",type="All";
+try{const l=localStorage.getItem("lang");if(T[l])lang=l}catch(e){}
+const num=v=>lang==="sk"?v.replace(/,/g," "):v;
 var idx=0;
 const nav=document.querySelector("nav"),list=document.getElementById("list");
 function show(t){
-list.innerHTML=cars.filter(c=>t==="All"||c.type===t).map(c=>`<article><div class="photo">${c.photos.length?`<img src="${c.photos[0]}" alt="${c.name}">`:"Photos coming soon"}</div><div class="thumbs">${c.photos.map((u,i)=>`<button aria-label="Photo ${i+1}"><img src="${u}" alt=""></button>`).join("")}</div><div class="info"><h2>${c.name}</h2><p>${[c.year,c.km&&c.km+" km",c.trim].filter(Boolean).join(", ")}</p><div class="price">${c.price?"€"+c.price:"Price on request"}</div><br><ul>${c.info.map(x=>`<li>${x}</li>`).join("")}</ul><br><p>Phone: <a href="tel:+421952448924">+421 952 448 924</a></p><br><button class="btn view">View outside and inside</button> <a class="btn" href="#contact">Contact the seller</a></div></article>`).join("");
-[...nav.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===t));
+type=t;const L=T[lang];
+list.innerHTML=cars.filter(c=>t==="All"||c.type===t).map(c=>`<article><div class="photo">${c.photos.length?`<img src="${c.photos[0]}" alt="${c.name}">`:L.soon}</div><div class="thumbs">${c.photos.map((u,i)=>`<button aria-label="Photo ${i+1}"><img src="${u}" alt=""></button>`).join("")}</div><div class="info"><h2>${c.name}</h2><p>${[c.year,c.km&&num(c.km)+" km",c.trim].filter(Boolean).join(", ")}</p><div class="price">${c.price?(lang==="sk"?num(c.price)+" €":"€"+c.price):L.ask}</div><br><ul>${(lang==="sk"&&c.infoSk||c.info).map(x=>`<li>${x}</li>`).join("")}</ul><br><p>${L.phone}: <a href="tel:+421952448924">+421 952 448 924</a></p><br><button class="btn view">${L.view}</button> <a class="btn" href="#contact">${L.seller}</a></div></article>`).join("");
+[...nav.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
 go(0);
 }
-["All",...new Set(cars.map(c=>c.type))].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>show(t);nav.append(b)});
-show("All");
+["All",...new Set(cars.map(c=>c.type))].forEach(t=>{const b=document.createElement("button");b.dataset.t=t;b.textContent=t;b.onclick=()=>show(t);nav.append(b)});
+function setLang(l){
+lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+document.documentElement.lang=l;
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+document.querySelectorAll("main [data-t]:not(button)").forEach(el=>el.textContent=T[l][el.dataset.t]);
+nav.firstElementChild.textContent=T[l].all;
+show(type);
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
 list.onclick=e=>{const b=e.target.closest(".thumbs button");if(b)b.closest("article").querySelector(".photo img").src=b.firstChild.src};
 list.onpointermove=e=>{const a=e.target.closest("article");if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");a.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*6+"deg")};
 list.onpointerout=list.onpointercancel=e=>{const a=e.target.closest("article");if(a&&!a.contains(e.relatedTarget)){a.style.removeProperty("--rx");a.style.removeProperty("--ry")}};

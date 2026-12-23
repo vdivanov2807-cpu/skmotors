@@ -14,3 +14,5 @@ h2{font-size:2.3rem}
 .price{font-size:2.8rem;color:var(--accent);letter-spacing:.01em}
 .info a[href^=tel]{border-radius:2px;font-weight:500;letter-spacing:.04em}
 footer{border:1px solid var(--line);border-radius:2px;background:transparent;text-align:center}
+#lang{display:flex;justify-content:flex-end;gap:8px;margin-bottom:24px}
+#lang button{min-width:56px;min-height:44px}

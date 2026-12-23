@@ -13,15 +13,16 @@
 </head>
 <body>
 <main>
+<div id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sk">SK</button></div>
 <h1>SKmotors</h1>
-<p>Choose a car and contact the seller to arrange a viewing.</p>
+<p data-t="lead">Choose a car and contact the seller to arrange a viewing.</p>
 <nav aria-label="Body type"></nav>
 <div id="list"></div>
 <div id="ctl"><button id="prev">← Previous car</button><span id="count" aria-live="polite"></span><button id="next">Next car →</button></div>
 <footer id="contact">
-<h2>Contact Denis</h2>
-<p>Phone: <a class="btn" href="tel:+421952448924">+421 952 448 924</a></p>
-<p>Call to arrange a viewing.</p>
+<h2 data-t="contact">Contact Denis</h2>
+<p><span data-t="phone">Phone</span>: <a class="btn" href="tel:+421952448924">+421 952 448 924</a></p>
+<p data-t="call">Call to arrange a viewing.</p>
 </footer>
 </main>
 <dialog id="v"><div><button data-s="out">Outside</button> <button data-s="in">Inside</button> <button id="vx">Close</button></div><img id="vi" alt="Car view" draggable="false"><div><button id="vp" aria-label="Previous photo">←</button> <span id="vc"></span> <button id="vn" aria-label="Next photo">→</button></div></dialog>
