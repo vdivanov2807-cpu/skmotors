@@ -94,6 +94,7 @@ const price=c=>lang!=="en"?num(c.price)+" €":"€"+c.price;
 const specs=c=>[c.year,num(c.km)+(lang==="uk"?" км":" km"),...(extra[c.name]?extra[c.name][lang]:[])].map(x=>`<li>${x}</li>`).join("");
 function render(){
 const L=T[lang];document.documentElement.lang=lang;
+document.title={en:"SKmotors — cars for sale",sk:"SKmotors — predaj áut",uk:"SKmotors — продаж авто"}[lang];
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
 document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 $(".filters").innerHTML=["All",...new Set(cars.map(c=>c.type))].map(t=>`<button data-f="${t}" aria-pressed="${t===type}">${t==="All"?L.all:t}</button>`).join("");
