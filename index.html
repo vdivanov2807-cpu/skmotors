@@ -56,6 +56,7 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 .top{display:flex;justify-content:flex-end;padding:8px;position:sticky;top:0;background:var(--card);z-index:1}
 #close{font-weight:600;padding:10px 16px;background:var(--line);border-radius:8px}
 .call{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:15px;font-weight:600;font-size:1.15rem}
+.soon{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:var(--line);color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -82,10 +83,10 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 </dialog>
 <script src="js/cars.js"></script>
 <script>
-const T={en:{h:"Cars",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",more:"Photos and details",contact:"Call Denis",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call"},
-sk:{h:"Autá",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",more:"Fotky a detaily",contact:"Zavolajte Denisovi",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať"},
-uk:{h:"Авто",lead:"Виберіть авто, перегляньте фото й комплектацію та зателефонуйте, щоб домовитися про огляд.",all:"Всі авто",more:"Фото та деталі",contact:"Зателефонуйте Денису",pay:"Готівка або переказ, можливий кредит чи лізинг.",close:"Закрити",call:"Подзвонити"}};
-const extra={"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"],uk:["Гібрид + ГБО","Автомат"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"],uk:["Дизель","Механіка"]}};
+const T={en:{h:"Cars",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",soon:"Photos coming soon",more:"Photos and details",contact:"Call Denis",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call"},
+sk:{h:"Autá",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",soon:"Fotky čoskoro",more:"Fotky a detaily",contact:"Zavolajte Denisovi",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať"},
+uk:{h:"Авто",lead:"Виберіть авто, перегляньте фото й комплектацію та зателефонуйте, щоб домовитися про огляд.",all:"Всі авто",soon:"Фото незабаром",more:"Фото та деталі",contact:"Зателефонуйте Денису",pay:"Готівка або переказ, можливий кредит чи лізинг.",close:"Закрити",call:"Подзвонити"}};
+const extra={"BYD Sea Lion 06 DM-i":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"],uk:["Гібрид + ГБО","Автомат"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"],uk:["Дизель","Механіка"]}};
 const $=s=>document.querySelector(s),d=$("#d");
 let lang=/^(sk|cs)/i.test(navigator.language)?"sk":/^uk/i.test(navigator.language)?"uk":"en",type="All",car,i=0;
 try{const l=localStorage.getItem("lang");if(T[l])lang=l}catch(e){}
@@ -98,10 +99,10 @@ document.title={en:"SKmotors — cars for sale",sk:"SKmotors — predaj áut",uk
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
 document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 $(".filters").innerHTML=["All",...new Set(cars.map(c=>c.type))].map(t=>`<button data-f="${t}" aria-pressed="${t===type}">${t==="All"?L.all:t}</button>`).join("");
-$("#list").innerHTML=cars.map((c,n)=>type!=="All"&&c.type!==type?"":`<button class="car" data-n="${n}"><img src="${c.photos[0]}" alt="${c.name}"><div><h3>${c.name}</h3><ul class="specs">${specs(c)}</ul><span class="row"><span class="price">${price(c)}</span><span class="more">${L.more}</span></span></div></button>`).join("");
+$("#list").innerHTML=cars.map((c,n)=>type!=="All"&&c.type!==type?"":`<button class="car" data-n="${n}">${c.photos.length?`<img src="${c.photos[0]}" alt="${c.name}">`:`<span class="soon">${L.soon}</span>`}<div><h3>${c.name}</h3><ul class="specs">${specs(c)}</ul><span class="row"><span class="price">${price(c)}</span><span class="more">${L.more}</span></span></div></button>`).join("");
 if(car)fill();
 }
-function photo(n){const a=car.photos;i=(n+a.length)%a.length;$("#big").src=a[i];$("#big").alt=car.name+" "+(i+1);[...$(".strip").children].forEach((b,k)=>b.setAttribute("aria-current",k===i))}
+function photo(n){const a=car.photos;$(".stage").hidden=$(".strip").hidden=!a.length;if(!a.length)return;i=(n+a.length)%a.length;$("#big").src=a[i];$("#big").alt=car.name+" "+(i+1);[...$(".strip").children].forEach((b,k)=>b.setAttribute("aria-current",k===i))}
 function fill(){
 $("#dn").textContent=car.name;$("dialog .specs").innerHTML=specs(car);$("dialog .price").textContent=price(car);
 $(".info").innerHTML=({sk:car.infoSk,uk:car.infoUk}[lang]||car.info).map(x=>`<li>${x}</li>`).join("");
