@@ -61,7 +61,7 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 <body>
 <header class="wrap">
 <a class="plate" href="#"><i>SK</i><span>MOTORS</span></a>
-<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sk">SK</button></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sk">SK</button><button data-l="uk">UA</button></div>
 </header>
 <main class="wrap">
 <h1 data-t="h"></h1>
@@ -83,14 +83,15 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 <script src="js/cars.js"></script>
 <script>
 const T={en:{h:"Cars ready to drive",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",more:"Photos and details",contact:"Call Denis",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call"},
-sk:{h:"Autá pripravené na jazdu",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",more:"Fotky a detaily",contact:"Zavolajte Denisovi",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať"}};
-const extra={"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"]}};
+sk:{h:"Autá pripravené na jazdu",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",more:"Fotky a detaily",contact:"Zavolajte Denisovi",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať"},
+uk:{h:"Авто, готові до поїздки",lead:"Виберіть авто, перегляньте фото й комплектацію та зателефонуйте, щоб домовитися про огляд.",all:"Всі авто",more:"Фото та деталі",contact:"Зателефонуйте Денису",pay:"Готівка або переказ, можливий кредит чи лізинг.",close:"Закрити",call:"Подзвонити"}};
+const extra={"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"],uk:["Гібрид + ГБО","Автомат"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"],uk:["Дизель","Механіка"]}};
 const $=s=>document.querySelector(s),d=$("#d");
-let lang=/^(sk|cs)/i.test(navigator.language)?"sk":"en",type="All",car,i=0;
+let lang=/^(sk|cs)/i.test(navigator.language)?"sk":/^uk/i.test(navigator.language)?"uk":"en",type="All",car,i=0;
 try{const l=localStorage.getItem("lang");if(T[l])lang=l}catch(e){}
-const num=v=>lang==="sk"?v.replace(/,/g," "):v;
-const price=c=>lang==="sk"?num(c.price)+" €":"€"+c.price;
-const specs=c=>[c.year,num(c.km)+" km",...(extra[c.name]?extra[c.name][lang]:[])].map(x=>`<li>${x}</li>`).join("");
+const num=v=>lang!=="en"?v.replace(/,/g," "):v;
+const price=c=>lang!=="en"?num(c.price)+" €":"€"+c.price;
+const specs=c=>[c.year,num(c.km)+(lang==="uk"?" км":" km"),...(extra[c.name]?extra[c.name][lang]:[])].map(x=>`<li>${x}</li>`).join("");
 function render(){
 const L=T[lang];document.documentElement.lang=lang;
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
@@ -102,7 +103,7 @@ if(car)fill();
 function photo(n){const a=car.photos;i=(n+a.length)%a.length;$("#big").src=a[i];$("#big").alt=car.name+" "+(i+1);[...$(".strip").children].forEach((b,k)=>b.setAttribute("aria-current",k===i))}
 function fill(){
 $("#dn").textContent=car.name;$("dialog .specs").innerHTML=specs(car);$("dialog .price").textContent=price(car);
-$(".info").innerHTML=(lang==="sk"&&car.infoSk||car.info).map(x=>`<li>${x}</li>`).join("");
+$(".info").innerHTML=({sk:car.infoSk,uk:car.infoUk}[lang]||car.info).map(x=>`<li>${x}</li>`).join("");
 $(".call").textContent=T[lang].call+" +421 952 448 924";
 $(".strip").innerHTML=car.photos.map((u,k)=>`<button data-p="${k}" aria-label="Photo ${k+1}"><img src="${u}" alt=""></button>`).join("");
 photo(i);
