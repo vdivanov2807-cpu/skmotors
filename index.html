@@ -59,6 +59,7 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 .share{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
 .share h4{font-size:1.1rem}
 .share div{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.share #all{background:var(--blue);color:#fff;padding:15px;font-size:1.1rem}.share #all[hidden]{display:none}
 .share a,.share button{background:var(--line);color:var(--ink);border-radius:8px;padding:12px;text-align:center;text-decoration:none;font-weight:600}
 .soon{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:var(--line);color:var(--muted);font-weight:600}
 </style>
@@ -83,13 +84,13 @@ dialog::backdrop{background:rgba(10,14,20,.82)}
 <div class="top"><button id="close" data-t="close"></button></div>
 <div class="stage"><img id="big" alt=""><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
 <div class="strip"></div>
-<div class="detail"><h2 id="dn"></h2><ul class="specs"></ul><div class="price"></div><ul class="info"></ul><a class="call" href="tel:+421952448924"></a><div class="share"><h4 data-t="share"></h4><div><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="tg" target="_blank" rel="noopener">Telegram</a><a id="vb">Viber</a><button id="copy" type="button"></button></div></div></div>
+<div class="detail"><h2 id="dn"></h2><ul class="specs"></ul><div class="price"></div><ul class="info"></ul><a class="call" href="tel:+421952448924"></a><div class="share"><h4 data-t="share"></h4><button id="all" type="button" hidden></button><div><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="tg" target="_blank" rel="noopener">Telegram</a><a id="vb">Viber</a><button id="copy" type="button"></button></div><p id="hint" hidden></p></div></div>
 </dialog>
 <script src="js/cars.js"></script>
 <script>
-const T={en:{h:"Cars",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",soon:"Photos coming soon",more:"Photos and details",contact:"Call us",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call",share:"Share this car",copy:"Copy link",copied:"Link copied"},
-sk:{h:"Autá",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",soon:"Fotky čoskoro",more:"Fotky a detaily",contact:"Zavolajte nám",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať",share:"Zdieľať auto",copy:"Kopírovať odkaz",copied:"Odkaz skopírovaný"},
-uk:{h:"Авто",lead:"Виберіть авто, перегляньте фото й комплектацію та зателефонуйте, щоб домовитися про огляд.",all:"Всі авто",soon:"Фото незабаром",more:"Фото та деталі",contact:"Зателефонуйте нам",pay:"Готівка або переказ, можливий кредит чи лізинг.",close:"Закрити",call:"Подзвонити",share:"Поділитися авто",copy:"Копіювати посилання",copied:"Посилання скопійовано"}};
+const T={en:{h:"Cars",lead:"Pick a car to see all photos and equipment, then call to arrange a viewing.",all:"All cars",soon:"Photos coming soon",more:"Photos and details",contact:"Call us",pay:"Cash or bank transfer, loan or leasing available.",close:"Close",call:"Call",share:"Share this car",copy:"Copy description",copied:"Copied",send:"Share photos and description",hint:"Description copied too: paste it if the app sends only photos."},
+sk:{h:"Autá",lead:"Vyberte si auto, pozrite si fotky a výbavu a zavolajte na dohodnutie obhliadky.",all:"Všetky autá",soon:"Fotky čoskoro",more:"Fotky a detaily",contact:"Zavolajte nám",pay:"Hotovosť alebo prevod, možnosť úveru alebo leasingu.",close:"Zavrieť",call:"Zavolať",share:"Zdieľať auto",copy:"Kopírovať popis",copied:"Skopírované",send:"Zdieľať fotky a popis",hint:"Popis je tiež skopírovaný: vložte ho, ak sa odošlú len fotky."},
+uk:{h:"Авто",lead:"Виберіть авто, перегляньте фото й комплектацію та зателефонуйте, щоб домовитися про огляд.",all:"Всі авто",soon:"Фото незабаром",more:"Фото та деталі",contact:"Зателефонуйте нам",pay:"Готівка або переказ, можливий кредит чи лізинг.",close:"Закрити",call:"Подзвонити",share:"Поділитися авто",copy:"Копіювати опис",copied:"Скопійовано",send:"Поділитися фото та описом",hint:"Опис теж скопійовано: вставте його, якщо надішлються лише фото."}};
 const extra={"BMW XM 4.4 V8 LARTE Design":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"BYD Sea Lion 06 DM-i":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Mazda EZ-60":{en:["Plug-in hybrid","Automatic"],sk:["Plug-in hybrid","Automat"],uk:["Плагін-гібрид","Автомат"]},"Lexus NX 300h":{en:["Hybrid + LPG","Automatic"],sk:["Hybrid + LPG","Automat"],uk:["Гібрид + ГБО","Автомат"]},"Volkswagen Touran":{en:["Diesel","Manual"],sk:["Diesel","Manuál"],uk:["Дизель","Механіка"]},"Volkswagen Sharan":{en:["Diesel","Manual"],sk:["Diesel","Manuál"],uk:["Дизель","Механіка"]},"Škoda Superb":{en:["Diesel","Automatic"],sk:["Diesel","Automat"],uk:["Дизель","Автомат"]},"Volkswagen ID.5":{en:["Electric","Automatic"],sk:["Elektro","Automat"],uk:["Електро","Автомат"]},"Nissan X-Trail":{en:["Diesel","Automatic"],sk:["Diesel","Automat"],uk:["Дизель","Автомат"]},"Hyundai IONIQ 5 AWD":{en:["Electric","Automatic"],sk:["Elektro","Automat"],uk:["Електро","Автомат"]}};
 const $=s=>document.querySelector(s),d=$("#d");
 let lang=/^(sk|cs)/i.test(navigator.language)?"sk":/^uk/i.test(navigator.language)?"uk":"en",type="All",car,i=0;
@@ -99,7 +100,12 @@ const price=c=>lang!=="en"?num(c.price)+" €":"€"+c.price;
 const specs=c=>[c.year,num(c.km)+(lang==="uk"?" км":" km"),...(extra[c.name]?extra[c.name][lang]:[])].map(x=>`<li>${x}</li>`).join("");
 const slug=c=>c.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const link=()=>location.href.split("#")[0]+"#"+slug(car);
-function open_(c){car=c;i=0;fill();if(!d.open)d.showModal();d.scrollTop=0}
+const text=()=>[car.name,[car.year,num(car.km)+(lang==="uk"?" км":" km"),...(extra[car.name]?extra[car.name][lang]:[])].join(" · "),price(car),"",...({sk:car.infoSk,uk:car.infoUk}[lang]||car.info).map(x=>"• "+x),"","+421 952 448 924",link()].join("\n");
+let files=[];
+async function load(c){files=[];$("#all").hidden=true;$("#hint").hidden=true;if(!navigator.share||!navigator.canShare)return;
+try{const f=await Promise.all(c.photos.slice(0,10).map(async(u,k)=>new File([await(await fetch(u)).blob()],slug(c)+"-"+(k+1)+".jpg",{type:"image/jpeg"})));if(car===c&&f.length&&navigator.canShare({files:f})){files=f;$("#all").hidden=false}}catch(e){}}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;d.append(a);a.select();document.execCommand("copy");a.remove()}}
+function open_(c){car=c;i=0;fill();load(c);if(!d.open)d.showModal();d.scrollTop=0}
 function fromHash(){const c=cars.find(c=>slug(c)===location.hash.slice(1));if(c)open_(c);else if(d.open)d.close()}
 function render(){
 const L=T[lang];document.documentElement.lang=lang;
@@ -116,9 +122,9 @@ $("#dn").textContent=car.name;$("dialog .specs").innerHTML=specs(car);$("dialog 
 $(".info").innerHTML=({sk:car.infoSk,uk:car.infoUk}[lang]||car.info).map(x=>`<li>${x}</li>`).join("");
 $(".call").textContent=T[lang].call+" +421 952 448 924";
 $(".strip").innerHTML=car.photos.map((u,k)=>`<button data-p="${k}" aria-label="Photo ${k+1}"><img src="${u}" alt=""></button>`).join("");
-const u=encodeURIComponent(link()),t=encodeURIComponent(car.name+" · "+price(car));
-$("#wa").href="https://wa.me/?text="+t+"%0A"+u;$("#tg").href="https://t.me/share/url?url="+u+"&text="+t;$("#vb").href="viber://forward?text="+t+"%0A"+u;
-$("#copy").textContent=T[lang].copy;
+const u=encodeURIComponent(link()),t=encodeURIComponent(text()),h=encodeURIComponent(text().split("\n").slice(0,-1).join("\n"));
+$("#wa").href="https://wa.me/?text="+t;$("#tg").href="https://t.me/share/url?url="+u+"&text="+h;$("#vb").href="viber://forward?text="+t;
+$("#copy").textContent=T[lang].copy;$("#all").textContent=T[lang].send;$("#hint").textContent=T[lang].hint;
 photo(i);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
@@ -128,7 +134,8 @@ else if(s.n){open_(cars[s.n]);history.replaceState(null,"",link())}
 else if(s.p)photo(+s.p)});
 $("#close").onclick=()=>d.close();
 d.addEventListener("close",()=>history.replaceState(null,"",location.href.split("#")[0]));
-$("#copy").onclick=async()=>{const u=link();try{await navigator.clipboard.writeText(u)}catch(e){const a=document.createElement("textarea");a.value=u;d.append(a);a.select();document.execCommand("copy");a.remove()}$("#copy").textContent=T[lang].copied};
+$("#copy").onclick=async()=>{await copyText(text());$("#copy").textContent=T[lang].copied};
+$("#all").onclick=()=>{const t=text();copyText(t);$("#hint").hidden=false;navigator.share({files,text:t}).catch(()=>{})};
 addEventListener("hashchange",fromHash);$("#prev").onclick=()=>photo(i-1);$("#next").onclick=()=>photo(i+1);
 d.onkeydown=e=>{if(e.key==="ArrowLeft")photo(i-1);if(e.key==="ArrowRight")photo(i+1)};
 let x0=null;$(".stage").ontouchstart=e=>x0=e.touches[0].clientX;
